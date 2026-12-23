@@ -1,0 +1,50 @@
+name: Windows x64
+
+"on":
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      media_tests:
+        description: "运行五组音视频测试（需要 Windows Media Foundation 和编解码器）"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  portable:
+    name: Build portable app
+    runs-on: windows-2025
+    timeout-minutes: 15
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: 编译并验证 x64 程序和内嵌资源
+        id: build
+        shell: pwsh
+        run: .\scripts\Build-Portable.ps1
+
+      - name: 检查缓存边界和关键帧
+        shell: cmd
+        run: call tests\run-buffer-tests.cmd
+
+      - name: 运行合成音视频测试
+        if: github.event_name == 'workflow_dispatch' && inputs.media_tests
+        shell: cmd
+        run: call tests\run-tests.cmd
+
+      - name: 保存免安装包和校验文件
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.build.outputs.name }}-bundle
+          path: |
+            dist/${{ steps.build.outputs.name }}.zip
+            dist/${{ steps.build.outputs.name }}.zip.sha256
+          if-no-files-found: error
+          retention-days: 14

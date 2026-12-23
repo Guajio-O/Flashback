@@ -1,0 +1,33 @@
+﻿using System;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.IO;
+class IconBuilder {
+    static void Main(){
+        using(var img=new Bitmap(256,256))
+        using(var g=Graphics.FromImage(img))
+        using(var path=new GraphicsPath()){
+            g.SmoothingMode=SmoothingMode.AntiAlias;
+            for(int i=0;i<4;i++)path.AddArc(i==0||i==3?4:144,i<2?4:144,108,108,180+i*90,90);
+            path.CloseFigure();
+            using(var fill=new LinearGradientBrush(new Point(0,0),new Point(235,245),Color.FromArgb(33,57,87),Color.FromArgb(9,22,41)))g.FillPath(fill,path);
+            using(var pen=new Pen(Color.FromArgb(108,248,207),19)){
+                pen.StartCap=pen.EndCap=LineCap.Round;g.DrawArc(pen,43,43,170,170,-134,280);
+            }
+            using(var pen=new Pen(Color.FromArgb(141,188,255),19)){
+                pen.StartCap=pen.EndCap=LineCap.Round;g.DrawArc(pen,43,43,170,170,168,26);
+            }
+            var c=Color.FromArgb(114,244,212);
+            using(var b=new SolidBrush(c)){
+                g.FillPolygon(b,new[]{new Point(67,128),new Point(124,90),new Point(124,166)});
+                g.FillPolygon(b,new[]{new Point(120,128),new Point(177,90),new Point(177,166)});
+            }
+            using(var s=new MemoryStream()){
+                img.Save(s,System.Drawing.Imaging.ImageFormat.Png);
+                using(var f=new BinaryWriter(File.Create("Flashback.ico"))){
+                    f.Write((short)0);f.Write((short)1);f.Write((short)1);f.Write(0);f.Write((short)1);f.Write((short)32);f.Write((int)s.Length);f.Write(22);f.Write(s.ToArray());
+                }
+            }
+        }
+    }
+}

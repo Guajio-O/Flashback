@@ -1,0 +1,48 @@
+# Windows 构建与测试产物
+/src/*.exe
+/src/Flashback.ico
+/tests/results-*/
+/tests/*.exe
+/dist/
+[Bb]in/
+[Oo]bj/
+*.pdb
+*.ilk
+*.obj
+*.exe.config
+*.zip
+
+# 本地媒体、临时导出及用户设置
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.wav
+*.aac
+*.pcm
+*.nv12
+settings.xml
+settings.xml.new
+*.log
+*.tmp
+*.dmp
+*.bak
+
+# 本地凭据和签名文件
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.pem
+
+# 编辑器和系统缓存
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+Thumbs.db
+Desktop.ini
+.DS_Store

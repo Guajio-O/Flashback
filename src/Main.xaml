@@ -1,0 +1,195 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="闪回 · 即时重放" Width="954" Height="724" MinWidth="800" MinHeight="540"
+        WindowStartupLocation="CenterScreen" Background="#F5F7FB" Foreground="#19243C"
+        FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="14" UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display" WindowStyle="None" ResizeMode="CanResize">
+    <Window.Resources>
+        <SolidColorBrush x:Key="ink" Color="#14243A"/>
+        <SolidColorBrush x:Key="mute" Color="#69768B"/>
+        <SolidColorBrush x:Key="accent" Color="#106B78"/>
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="#243B52"/><Setter Property="BorderBrush" Value="#DEE5EE"/>
+            <Setter Property="BorderThickness" Value="1"/><Setter Property="Background" Value="White"/>
+            <Setter Property="Padding" Value="15,9"/><Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Template"><Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
+                        <Grid>
+                            <Border x:Name="hover" Background="Transparent" CornerRadius="7"/>
+                            <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="hover" Property="Background" Value="#13179095"/></Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="hover" Property="Background" Value="#2C168494"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".52"/><Setter Property="Cursor" Value="Arrow"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value></Setter>
+        </Style>
+        <Style TargetType="Button" x:Key="flat" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="BorderThickness" Value="0"/><Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="15,8"/><Setter Property="Foreground" Value="#53647B"/>
+        </Style>
+        <Style TargetType="Button" x:Key="win" BasedOn="{StaticResource flat}">
+            <Setter Property="Width" Value="36"/><Setter Property="Height" Value="36"/><Setter Property="Padding" Value="0"/>
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/><Setter Property="FontSize" Value="12"/>
+        </Style>
+        <Style TargetType="TextBlock" x:Key="h2"><Setter Property="FontSize" Value="18"/><Setter Property="FontWeight" Value="DemiBold"/></Style>
+        <Style TargetType="TextBlock" x:Key="note"><Setter Property="Foreground" Value="#66768D"/><Setter Property="FontSize" Value="13"/></Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="9,5"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Height" Value="36"/><Setter Property="Background" Value="#FBFCFE"/><Setter Property="Foreground" Value="#1F354C"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox">
+                <Border Background="{TemplateBinding Background}" CornerRadius="7" x:Name="bd" BorderBrush="#DAE2EC" BorderThickness="1">
+                    <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"/>
+                </Border><ControlTemplate.Triggers>
+                    <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="bd" Property="BorderBrush" Value="#158898"/></Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate></Setter.Value></Setter>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="36"/><Setter Property="Foreground" Value="#1F354C"/><Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+                <Grid>
+                    <ToggleButton x:Name="toggle" Focusable="False" ClickMode="Press" IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                        <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
+                            <Border x:Name="box" CornerRadius="7" Background="#FBFCFE" BorderBrush="#DAE2EC" BorderThickness="1">
+                                <Path Stroke="#53647B" StrokeThickness="1.4" Data="M0,0 L4,4 8,0" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,13,0"/>
+                            </Border>
+                            <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="box" Property="BorderBrush" Value="#159295"/></Trigger></ControlTemplate.Triggers>
+                        </ControlTemplate></ToggleButton.Template>
+                    </ToggleButton>
+                    <ContentPresenter IsHitTestVisible="False" VerticalAlignment="Center" Margin="11,0,30,0" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"/>
+                    <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True" Focusable="False">
+                        <Border CornerRadius="7" BorderBrush="#CBD6E3" BorderThickness="1" Background="White" Padding="4" MinWidth="{TemplateBinding ActualWidth}" MaxHeight="275">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto"><ItemsPresenter/></ScrollViewer>
+                        </Border>
+                    </Popup>
+                </Grid>
+            </ControlTemplate></Setter.Value></Setter>
+        </Style>
+        <Style TargetType="ComboBoxItem"><Setter Property="Padding" Value="9,6"/></Style>
+        <Style TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand"/><Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+                <DockPanel>
+                    <Border x:Name="track" CornerRadius="10" Height="20" Width="35" Background="#BECAD7" Margin="0,0,10,0">
+                        <Ellipse x:Name="knob" Height="14" Width="14" HorizontalAlignment="Left" Fill="White" Margin="3,0"/>
+                    </Border>
+                    <ContentPresenter VerticalAlignment="Center"/>
+                </DockPanel>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsChecked" Value="True"><Setter TargetName="track" Property="Background" Value="#118576"/><Setter TargetName="knob" Property="HorizontalAlignment" Value="Right"/></Trigger>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="track" Property="Opacity" Value=".8"/></Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate></Setter.Value></Setter>
+        </Style>
+    </Window.Resources>
+    <Grid x:Name="Root" Background="#F5F7FB">
+        <Grid.RowDefinitions><RowDefinition Height="71"/><RowDefinition Height="*"/><RowDefinition Height="36"/></Grid.RowDefinitions>
+        <Border Background="White" BorderBrush="#E3E9F2" BorderThickness="0,0,0,1">
+            <Grid x:Name="TitleArea" Background="Transparent">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="31,0,0,0" VerticalAlignment="Center">
+                    <Image x:Name="Brand" Width="37" Height="37" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    <TextBlock VerticalAlignment="Center" FontSize="22" FontWeight="Bold" Margin="11,0,0,1" Text="闪回"/>
+                    <Border Background="#DFE6ED" Height="17" Width="1" Margin="15,0"/>
+                    <TextBlock Text="即时重放" VerticalAlignment="Center" Foreground="#67768A"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Button Name="HomeTab" Style="{StaticResource flat}" Content="控制台" Margin="3,0"/>
+                    <Button Name="LibraryTab" Style="{StaticResource flat}" Content="片段库" Margin="3,0"/>
+                    <Button Name="OptionsTab" Style="{StaticResource flat}" Content="设置" Margin="3,0"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,14,0">
+                    <Button Name="TrayButton" Style="{StaticResource win}" Content="&#xE74B;" ToolTip="隐藏到系统托盘"/>
+                    <Border Width="1" Height="16" Background="#DFE6ED" Margin="8,0"/>
+                    <Button Name="MinButton" Style="{StaticResource win}" Content="&#xE921;" ToolTip="最小化"/>
+                    <Button Name="MaxButton" Style="{StaticResource win}" Content="&#xE922;" ToolTip="最大化 / 还原"/>
+                    <Button Name="CloseButton" Style="{StaticResource win}" Content="&#xE8BB;" ToolTip="关闭"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+        <Grid Grid.Row="1">
+            <ScrollViewer Name="Home" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Margin="31,24,31,13">
+                    <Border CornerRadius="18" Height="247">
+                        <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0.3">
+                            <GradientStop Color="#101B30"/><GradientStop Offset=".48" Color="#142741"/><GradientStop Offset="1" Color="#12394B"/>
+                        </LinearGradientBrush></Border.Background>
+                        <Grid>
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="392"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                            <Canvas Name="Wave" Grid.ColumnSpan="2" ClipToBounds="True" IsHitTestVisible="False"/>
+                            <StackPanel Margin="29,24,0,0">
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Name="RunningDot" Width="8" Height="8" Fill="#A4B6D1" Margin="2,0,9,0"/>
+                                    <TextBlock Name="State" Text="等待开始" Foreground="#E7EFF8" FontSize="14"/>
+                                    <TextBlock Name="LiveInfo" Foreground="#A5BBD1" FontFamily="Segoe UI" Margin="16,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" Height="75" Margin="-2,0,0,0">
+                                    <TextBlock Name="Elapsed" FontFamily="Segoe UI Semibold" FontSize="58" Foreground="White" Text="00:00"/>
+                                    <TextBlock Name="Target" FontFamily="Segoe UI" Margin="13,0,0,12" VerticalAlignment="Bottom" FontSize="23" Foreground="#ABC0D4" Text="/ 00:30"/>
+                                </StackPanel>
+                                <TextBlock Name="Guide" Foreground="#BDCEE1" Margin="1,5,0,0" FontSize="13"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,25,0,0">
+                                    <Button Name="Toggle" Background="#71F3D1" Foreground="#0B2B33" Padding="14,0" Height="46" BorderThickness="0">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Name="ToggleIcon" FontFamily="Segoe MDL2 Assets" Text="&#xE768;" FontSize="15" VerticalAlignment="Center"/>
+                                            <TextBlock Name="ToggleLabel" Text="开始缓存" FontWeight="Bold" Margin="8,0,9,0"/>
+                                            <TextBlock Name="ToggleHint" VerticalAlignment="Center" FontSize="12" Foreground="#235658" FontFamily="Segoe UI Semibold"/>
+                                        </StackPanel>
+                                    </Button>
+                                    <Button Name="Save" Margin="12,0,0,0" Padding="14,0" Background="#2D3E57" Foreground="#F1FAFF" BorderBrush="#496078">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74E;" FontSize="15" VerticalAlignment="Center"/>
+                                            <TextBlock Name="SaveLabel" Text="保存回放" Margin="8,0,9,0" FontWeight="DemiBold"/>
+                                            <TextBlock Name="SaveHint" Foreground="#C5D9EF" FontSize="12" FontFamily="Segoe UI Semibold" VerticalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    <UniformGrid Name="Summary" Rows="1" Columns="4" Margin="-5,14,-5,0"/>
+                    <Grid Margin="1,21,0,10">
+                        <TextBlock Text="最近保存" Style="{StaticResource h2}" VerticalAlignment="Center"/>
+                        <Button Name="SeeAll" Content="全部片段   ›" Style="{StaticResource flat}" Foreground="#117672" Padding="7,5" HorizontalAlignment="Right"/>
+                    </Grid>
+                    <StackPanel Name="Latest"/>
+                </StackPanel>
+            </ScrollViewer>
+            <Grid Name="Library" Margin="31,22,31,13" Visibility="Collapsed">
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                <DockPanel Margin="0,0,0,15">
+                    <Button Name="ShowFolder" DockPanel.Dock="Right" Content="打开文件夹"/>
+                    <Button Name="Refresh" DockPanel.Dock="Right" Content="刷新" Style="{StaticResource flat}" Margin="0,0,9,0"/>
+                    <StackPanel><TextBlock Name="LibraryTitle" Text="片段库" Style="{StaticResource h2}"/>
+                        <TextBlock Name="OutputPath" Style="{StaticResource note}" Margin="0,6,0,0" TextTrimming="CharacterEllipsis"/></StackPanel>
+                </DockPanel>
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto"><StackPanel Name="Clips"/></ScrollViewer>
+            </Grid>
+            <Grid Name="Options" Visibility="Collapsed">
+                <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <ScrollViewer Name="Scroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Name="Fields" Margin="31,20,31,9"/>
+                </ScrollViewer>
+                <Border Grid.Row="1" Background="White" BorderBrush="#E3E9F2" BorderThickness="0,1,0,0" Padding="31,12">
+                    <DockPanel>
+                        <Button Name="Apply" Background="#136C6D" BorderThickness="0" Foreground="White" Content="保存设置" DockPanel.Dock="Right" Padding="22,9"/>
+                        <Button Name="Cancel" Style="{StaticResource flat}" Content="放弃更改" DockPanel.Dock="Right" Margin="0,0,9,0"/>
+                        <TextBlock Name="Estimate" Style="{StaticResource note}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    </DockPanel>
+                </Border>
+            </Grid>
+        </Grid>
+        <Border Grid.Row="2" BorderBrush="#E4EAF1" BorderThickness="0,1,0,0" Background="#FFFFFF" Padding="31,0">
+            <DockPanel>
+                <TextBlock Name="FooterRight" Style="{StaticResource note}" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="12,0,0,0" FontSize="12"/>
+                <TextBlock Name="Footer" Style="{StaticResource note}" VerticalAlignment="Center" FontSize="12" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

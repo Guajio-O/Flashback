@@ -1,0 +1,60 @@
+name: 故障反馈
+description: 报告黑屏、卡顿、音画不同步、保存失败或快捷键等问题。
+title: "[故障] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先移除用户名、文件路径和设备标识。涉及安全问题时，请按仓库根目录 SECURITY.md 的说明私下反馈。
+  - type: input
+    id: version
+    attributes:
+      label: 闪回版本
+      placeholder: "例如 1.0.0 免安装版，或自行编译的提交编号"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 问题发生在哪个环节？
+      options:
+        - 启动与界面
+        - 桌面采集或画面质量
+        - 系统声音或麦克风
+        - 快捷键与托盘
+        - MP4 保存或播放
+        - 构建与测试
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 运行环境和录制参数
+      description: 请填写 Windows 版本、显卡型号、编码器、分辨率、帧率、缓存时长和音轨模式等相关信息。
+      placeholder: "Windows 11 x64，H.264 自动，1080p，60 FPS，缓存 30 秒，仅系统声音"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 怎么复现？
+      description: 请列出开始缓存到出现问题的步骤，说明是否每次都发生。
+      placeholder: |
+        1. 选择主屏幕，点击开始缓存。
+        2. 等待约 10 秒，按 Alt + F10。
+        3. 在片段库打开视频。
+    validations:
+      required: true
+  - type: textarea
+    id: expected-and-actual
+    attributes:
+      label: 预期结果与实际表现
+      description: 可附脱敏后的错误提示或错误码。若快捷键失效，请说明点击窗口按钮能否正常操作。
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: 已尝试的处理方法
+      placeholder: "例如切换为 H.264 软件编码，或关闭麦克风后重试。"
